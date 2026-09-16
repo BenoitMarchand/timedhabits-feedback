@@ -1,0 +1,73 @@
+name: App feedback
+description: Report a bug or suggest an improvement for the TimedHabits app
+title: "[feedback] "
+labels: ["feedback", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time.
+
+        This page is public. Please leave out personal data — names, e-mail
+        addresses, phone numbers, or the contents of your activities if they
+        say something you would not post publicly.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - Something is broken
+        - An idea or an improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, and what you saw.
+      placeholder: I tapped Done on a task and the timer kept running.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+      placeholder: The next task should have started.
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Only for something broken — skip it for an idea.
+      placeholder: |
+        1. Start an activity with two tasks
+        2. Tap Done on the first one
+        3. Watch the timer
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: App details
+      description: >-
+        The app's Send feedback button fills this in. If you are writing this
+        report by hand, you can find the version in Settings → About.
+      render: text
+      placeholder: |
+        version: 1.0.0+1
+        build: 1.0.0-abc1234
+        platform: Android 14
+        language: en
+        plan: free
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: This report contains no personal data.
+          required: true
